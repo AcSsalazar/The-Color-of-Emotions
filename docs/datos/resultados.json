@@ -1,0 +1,760 @@
+{
+  "actualizado": "2026-11-30",
+  "fuente": "Salidas guardadas en los notebooks 4.1 – 4.5 (Notebooks/). Métricas sobre el conjunto de test.",
+  "dataset": {
+    "nombre": "RAVDESS + CREMA-D",
+    "clases": [
+      "angry",
+      "disgust",
+      "fearful",
+      "happy",
+      "neutral",
+      "sad",
+      "surprised"
+    ],
+    "split": "speaker-independent (los hablantes de test no aparecen en train)",
+    "nota": "La clase calm solo existe en RAVDESS; al combinar con CREMA-D se trabaja con 7 clases. surprised tiene pocas muestras de test (24–32), por eso su F1 varía mucho."
+  },
+  "entradas": {
+    "mel_png": {
+      "es": "Espectrograma de Mel (PNG 224×224)",
+      "en": "Mel spectrogram (224×224 PNG)"
+    },
+    "tensor_mfcc_librosa": {
+      "es": "Tensor MFCC | Δ | ΔΔ  [3, 13, ~130] (librosa, 3.1)",
+      "en": "MFCC | Δ | ΔΔ tensor [3, 13, ~130] (librosa, 3.1)"
+    },
+    "tensor_mdc": {
+      "es": "Tensor Mel | Δ | Cocleagrama  [3, 60, 51] (3.2)",
+      "en": "Mel | Δ | Cochleagram tensor [3, 60, 51] (3.2)"
+    },
+    "tensor_mdc_plano": {
+      "es": "Tensor Mel | Δ | Cocleagrama aplanado",
+      "en": "Flattened Mel | Δ | Cochleagram tensor"
+    },
+    "tensor_mfcc": {
+      "es": "Tensor MFCC | Δ | ΔΔ  [3, 13, 51] (3.3)",
+      "en": "MFCC | Δ | ΔΔ tensor [3, 13, 51] (3.3)"
+    },
+    "png_mel_spec": {
+      "es": "PNG Mel",
+      "en": "Mel PNG"
+    },
+    "png_mfcc": {
+      "es": "PNG MFCC",
+      "en": "MFCC PNG"
+    },
+    "png_delta": {
+      "es": "PNG Δ",
+      "en": "Δ PNG"
+    },
+    "png_spec": {
+      "es": "PNG espectrograma lineal",
+      "en": "Linear spectrogram PNG"
+    },
+    "png_delta2": {
+      "es": "PNG ΔΔ",
+      "en": "ΔΔ PNG"
+    }
+  },
+  "experimentos": [
+    {
+      "id": "resnet18-mel-png",
+      "notebook": "4.2",
+      "familia": "imagen_vs_tensor",
+      "modelo": "ResNet18 (fine-tuning)",
+      "entrada": "mel_png",
+      "test_macro_f1": 0.58,
+      "test_acc": 0.56,
+      "n_test": 895,
+      "f1_por_clase": {
+        "angry": 0.67,
+        "disgust": 0.36,
+        "fearful": 0.55,
+        "happy": 0.57,
+        "neutral": 0.6,
+        "sad": 0.48,
+        "surprised": 0.8
+      },
+      "soporte_por_clase": {
+        "angry": 144,
+        "disgust": 144,
+        "fearful": 144,
+        "happy": 144,
+        "neutral": 143,
+        "sad": 144,
+        "surprised": 32
+      },
+      "matriz_confusion": "assets/resultados/resnet18-mel-png.webp"
+    },
+    {
+      "id": "efficientnet-mel-png",
+      "notebook": "4.2",
+      "familia": "imagen_vs_tensor",
+      "modelo": "EfficientNet-B0 (fine-tuning)",
+      "entrada": "mel_png",
+      "test_macro_f1": 0.54,
+      "test_acc": 0.53,
+      "n_test": 895,
+      "f1_por_clase": {
+        "angry": 0.64,
+        "disgust": 0.37,
+        "fearful": 0.54,
+        "happy": 0.5,
+        "neutral": 0.54,
+        "sad": 0.45,
+        "surprised": 0.74
+      },
+      "soporte_por_clase": {
+        "angry": 144,
+        "disgust": 144,
+        "fearful": 144,
+        "happy": 144,
+        "neutral": 143,
+        "sad": 144,
+        "surprised": 32
+      },
+      "matriz_confusion": "assets/resultados/efficientnet-mel-png.webp"
+    },
+    {
+      "id": "resnet18-tensor-mfcc",
+      "notebook": "4.2",
+      "familia": "imagen_vs_tensor",
+      "modelo": "ResNet18 (fine-tuning)",
+      "entrada": "tensor_mfcc_librosa",
+      "test_macro_f1": 0.4628,
+      "test_acc": 0.4586,
+      "n_test": 918,
+      "f1_por_clase": {
+        "angry": 0.66,
+        "disgust": 0.36,
+        "fearful": 0.27,
+        "happy": 0.4,
+        "neutral": 0.47,
+        "sad": 0.52,
+        "surprised": 0.56
+      },
+      "soporte_por_clase": {
+        "angry": 150,
+        "disgust": 150,
+        "fearful": 150,
+        "happy": 150,
+        "neutral": 144,
+        "sad": 150,
+        "surprised": 24
+      },
+      "matriz_confusion": "assets/resultados/resnet18-tensor-mfcc.webp"
+    },
+    {
+      "id": "efficientnet-tensor-mfcc",
+      "notebook": "4.2",
+      "familia": "imagen_vs_tensor",
+      "modelo": "EfficientNet-B0 (fine-tuning)",
+      "entrada": "tensor_mfcc_librosa",
+      "test_macro_f1": 0.282,
+      "test_acc": 0.2963,
+      "n_test": 918,
+      "f1_por_clase": {
+        "angry": 0.47,
+        "disgust": 0.22,
+        "fearful": 0.24,
+        "happy": 0.19,
+        "neutral": 0.23,
+        "sad": 0.34,
+        "surprised": 0.28
+      },
+      "soporte_por_clase": {
+        "angry": 150,
+        "disgust": 150,
+        "fearful": 150,
+        "happy": 150,
+        "neutral": 144,
+        "sad": 150,
+        "surprised": 24
+      },
+      "matriz_confusion": "assets/resultados/efficientnet-tensor-mfcc.webp"
+    },
+    {
+      "id": "resnet18-tensor-mdc",
+      "notebook": "4.5",
+      "familia": "transfer_tensor",
+      "modelo": "ResNet18 (fine-tuning)",
+      "entrada": "tensor_mdc",
+      "test_macro_f1": 0.4831,
+      "test_acc": 0.4857,
+      "n_test": 912,
+      "f1_por_clase": {
+        "angry": 0.65,
+        "disgust": 0.42,
+        "fearful": 0.44,
+        "happy": 0.45,
+        "neutral": 0.5,
+        "sad": 0.44,
+        "surprised": 0.48
+      },
+      "soporte_por_clase": {
+        "angry": 149,
+        "disgust": 149,
+        "fearful": 149,
+        "happy": 149,
+        "neutral": 143,
+        "sad": 149,
+        "surprised": 24
+      }
+    },
+    {
+      "id": "efficientnet-tensor-mdc",
+      "notebook": "4.5",
+      "familia": "transfer_tensor",
+      "modelo": "EfficientNet-B0 (fine-tuning)",
+      "entrada": "tensor_mdc",
+      "test_macro_f1": 0.3758,
+      "test_acc": 0.3936,
+      "n_test": 912,
+      "f1_por_clase": {
+        "angry": 0.57,
+        "disgust": 0.34,
+        "fearful": 0.32,
+        "happy": 0.23,
+        "neutral": 0.39,
+        "sad": 0.48,
+        "surprised": 0.31
+      },
+      "soporte_por_clase": {
+        "angry": 149,
+        "disgust": 149,
+        "fearful": 149,
+        "happy": 149,
+        "neutral": 143,
+        "sad": 149,
+        "surprised": 24
+      }
+    },
+    {
+      "id": "bigru-mdc-run1",
+      "notebook": "4.3",
+      "familia": "bigru",
+      "modelo": "CNN + BiGRU",
+      "entrada": "tensor_mdc",
+      "test_macro_f1": 0.553,
+      "test_acc": 0.5647,
+      "n_test": 912,
+      "f1_por_clase": {
+        "angry": 0.74,
+        "disgust": 0.52,
+        "fearful": 0.44,
+        "happy": 0.54,
+        "neutral": 0.59,
+        "sad": 0.52,
+        "surprised": 0.52
+      },
+      "soporte_por_clase": {
+        "angry": 149,
+        "disgust": 149,
+        "fearful": 149,
+        "happy": 149,
+        "neutral": 143,
+        "sad": 149,
+        "surprised": 24
+      },
+      "run": "run1_lr3e4_wd1e3_do05_cw",
+      "lr": 0.0003,
+      "dropout": 0.5,
+      "pesos_clase": true,
+      "augment_online": true,
+      "weight_decay": 0.001,
+      "val_macro_f1": 0.5573,
+      "mejor_epoca": 31
+    },
+    {
+      "id": "bigru-mdc-run2",
+      "notebook": "4.3",
+      "familia": "bigru",
+      "modelo": "CNN + BiGRU",
+      "entrada": "tensor_mdc",
+      "test_macro_f1": 0.5778,
+      "test_acc": 0.5811,
+      "n_test": 912,
+      "f1_por_clase": {
+        "angry": 0.74,
+        "disgust": 0.53,
+        "fearful": 0.51,
+        "happy": 0.54,
+        "neutral": 0.62,
+        "sad": 0.52,
+        "surprised": 0.59
+      },
+      "soporte_por_clase": {
+        "angry": 149,
+        "disgust": 149,
+        "fearful": 149,
+        "happy": 149,
+        "neutral": 143,
+        "sad": 149,
+        "surprised": 24
+      },
+      "run": "run2_lr5e4_wd1e3_do05_cw",
+      "lr": 0.0005,
+      "dropout": 0.5,
+      "pesos_clase": true,
+      "augment_online": true,
+      "weight_decay": 0.001,
+      "val_macro_f1": 0.5525,
+      "mejor_epoca": 24,
+      "matriz_confusion": "assets/resultados/bigru-mdc-run2.webp"
+    },
+    {
+      "id": "bigru-mdc-run3",
+      "notebook": "4.3",
+      "familia": "bigru",
+      "modelo": "CNN + BiGRU",
+      "entrada": "tensor_mdc",
+      "test_macro_f1": 0.5723,
+      "test_acc": 0.5822,
+      "n_test": 912,
+      "f1_por_clase": {
+        "angry": 0.75,
+        "disgust": 0.52,
+        "fearful": 0.53,
+        "happy": 0.52,
+        "neutral": 0.6,
+        "sad": 0.56,
+        "surprised": 0.52
+      },
+      "soporte_por_clase": {
+        "angry": 149,
+        "disgust": 149,
+        "fearful": 149,
+        "happy": 149,
+        "neutral": 143,
+        "sad": 149,
+        "surprised": 24
+      },
+      "run": "run3_lr3e4_wd1e3_do03_cw",
+      "lr": 0.0003,
+      "dropout": 0.3,
+      "pesos_clase": true,
+      "augment_online": true,
+      "weight_decay": 0.001,
+      "val_macro_f1": 0.5621,
+      "mejor_epoca": 44
+    },
+    {
+      "id": "bigru-mdc-run4",
+      "notebook": "4.3",
+      "familia": "bigru",
+      "modelo": "CNN + BiGRU",
+      "entrada": "tensor_mdc",
+      "test_macro_f1": 0.5633,
+      "test_acc": 0.5647,
+      "n_test": 912,
+      "f1_por_clase": {
+        "angry": 0.74,
+        "disgust": 0.51,
+        "fearful": 0.46,
+        "happy": 0.52,
+        "neutral": 0.58,
+        "sad": 0.53,
+        "surprised": 0.59
+      },
+      "soporte_por_clase": {
+        "angry": 149,
+        "disgust": 149,
+        "fearful": 149,
+        "happy": 149,
+        "neutral": 143,
+        "sad": 149,
+        "surprised": 24
+      },
+      "run": "run4_lr3e4_wd1e3_do05_nocw",
+      "lr": 0.0003,
+      "dropout": 0.5,
+      "pesos_clase": false,
+      "augment_online": true,
+      "weight_decay": 0.001,
+      "val_macro_f1": 0.5429,
+      "mejor_epoca": 25
+    },
+    {
+      "id": "bigru-mfcc-run1",
+      "notebook": "4.4",
+      "familia": "bigru",
+      "modelo": "CNN + BiGRU",
+      "entrada": "tensor_mfcc",
+      "test_macro_f1": 0.5788,
+      "test_acc": 0.567,
+      "n_test": 896,
+      "f1_por_clase": {
+        "angry": 0.69,
+        "disgust": 0.47,
+        "fearful": 0.45,
+        "happy": 0.49,
+        "neutral": 0.68,
+        "sad": 0.54,
+        "surprised": 0.74
+      },
+      "soporte_por_clase": {
+        "angry": 144,
+        "disgust": 144,
+        "fearful": 144,
+        "happy": 144,
+        "neutral": 144,
+        "sad": 144,
+        "surprised": 32
+      },
+      "run": "run1_lr3e4_wd1e3_do05_cw",
+      "lr": 0.0003,
+      "dropout": 0.5,
+      "pesos_clase": true,
+      "augment_online": false,
+      "weight_decay": 0.001,
+      "val_macro_f1": 0.5715,
+      "mejor_epoca": 37,
+      "matriz_confusion": "assets/resultados/bigru-mfcc-run1.webp"
+    },
+    {
+      "id": "bigru-mfcc-run2",
+      "notebook": "4.4",
+      "familia": "bigru",
+      "modelo": "CNN + BiGRU",
+      "entrada": "tensor_mfcc",
+      "test_macro_f1": 0.5459,
+      "test_acc": 0.5357,
+      "n_test": 896,
+      "f1_por_clase": {
+        "angry": 0.66,
+        "disgust": 0.44,
+        "fearful": 0.36,
+        "happy": 0.49,
+        "neutral": 0.62,
+        "sad": 0.52,
+        "surprised": 0.74
+      },
+      "soporte_por_clase": {
+        "angry": 144,
+        "disgust": 144,
+        "fearful": 144,
+        "happy": 144,
+        "neutral": 144,
+        "sad": 144,
+        "surprised": 32
+      },
+      "run": "run2_lr5e4_wd1e3_do06_nocw",
+      "lr": 0.0005,
+      "dropout": 0.6,
+      "pesos_clase": false,
+      "augment_online": false,
+      "weight_decay": 0.001,
+      "val_macro_f1": 0.5282,
+      "mejor_epoca": 25,
+      "nota": "En el notebook figura como run2_lr5e4_wd1e3_do05_cw; se entrenó con dropout 0.6 y sin pesos de clase."
+    },
+    {
+      "id": "bigru-mfcc-run3",
+      "notebook": "4.4",
+      "familia": "bigru",
+      "modelo": "CNN + BiGRU",
+      "entrada": "tensor_mfcc",
+      "test_macro_f1": 0.5822,
+      "test_acc": 0.5792,
+      "n_test": 896,
+      "f1_por_clase": {
+        "angry": 0.69,
+        "disgust": 0.51,
+        "fearful": 0.41,
+        "happy": 0.57,
+        "neutral": 0.67,
+        "sad": 0.52,
+        "surprised": 0.71
+      },
+      "soporte_por_clase": {
+        "angry": 144,
+        "disgust": 144,
+        "fearful": 144,
+        "happy": 144,
+        "neutral": 144,
+        "sad": 144,
+        "surprised": 32
+      },
+      "run": "run3_lr3e4_wd1e3_do03_cw",
+      "lr": 0.0003,
+      "dropout": 0.3,
+      "pesos_clase": true,
+      "augment_online": false,
+      "weight_decay": 0.001,
+      "val_macro_f1": 0.5549,
+      "mejor_epoca": 30,
+      "matriz_confusion": "assets/resultados/bigru-mfcc-run3.webp"
+    },
+    {
+      "id": "bigru-mfcc-run4",
+      "notebook": "4.4",
+      "familia": "bigru",
+      "modelo": "CNN + BiGRU",
+      "entrada": "tensor_mfcc",
+      "test_macro_f1": 0.5308,
+      "test_acc": 0.5223,
+      "n_test": 896,
+      "f1_por_clase": {
+        "angry": 0.66,
+        "disgust": 0.45,
+        "fearful": 0.39,
+        "happy": 0.45,
+        "neutral": 0.61,
+        "sad": 0.55,
+        "surprised": 0.62
+      },
+      "soporte_por_clase": {
+        "angry": 144,
+        "disgust": 144,
+        "fearful": 144,
+        "happy": 144,
+        "neutral": 144,
+        "sad": 144,
+        "surprised": 32
+      },
+      "run": "run4_lr3e4_wd1e3_do05_nocw",
+      "lr": 0.0003,
+      "dropout": 0.5,
+      "pesos_clase": false,
+      "augment_online": false,
+      "weight_decay": 0.001,
+      "val_macro_f1": 0.534,
+      "mejor_epoca": 13,
+      "matriz_confusion": "assets/resultados/bigru-mfcc-run4.webp"
+    },
+    {
+      "id": "random-forest-mdc",
+      "notebook": "4.3",
+      "familia": "ml_clasico",
+      "modelo": "Random Forest (Grid Search + SMOTE)",
+      "entrada": "tensor_mdc_plano",
+      "test_macro_f1": 0.35,
+      "test_acc": 0.38,
+      "n_test": 912,
+      "f1_por_clase": {
+        "angry": 0.62,
+        "disgust": 0.29,
+        "fearful": 0.17,
+        "happy": 0.37,
+        "neutral": 0.4,
+        "sad": 0.48,
+        "surprised": 0.16
+      },
+      "soporte_por_clase": {
+        "angry": 149,
+        "disgust": 149,
+        "fearful": 149,
+        "happy": 149,
+        "neutral": 143,
+        "sad": 149,
+        "surprised": 24
+      }
+    },
+    {
+      "id": "xgboost-mdc",
+      "notebook": "4.3",
+      "familia": "ml_clasico",
+      "modelo": "XGBoost (Grid Search + SMOTE)",
+      "entrada": "tensor_mdc_plano",
+      "test_macro_f1": 0.31,
+      "test_acc": 0.38,
+      "n_test": 912,
+      "f1_por_clase": {
+        "angry": 0.55,
+        "disgust": 0.35,
+        "fearful": 0.24,
+        "happy": 0.35,
+        "neutral": 0.15,
+        "sad": 0.49,
+        "surprised": 0.0
+      },
+      "soporte_por_clase": {
+        "angry": 149,
+        "disgust": 149,
+        "fearful": 149,
+        "happy": 149,
+        "neutral": 143,
+        "sad": 149,
+        "surprised": 24
+      }
+    },
+    {
+      "id": "ravdess-resnet18-mel_spec",
+      "notebook": "4.1",
+      "familia": "exploracion_ravdess",
+      "modelo": "ResNet18 (fine-tuning)",
+      "entrada": "png_mel_spec",
+      "test_macro_f1": 0.6,
+      "test_acc": 0.61,
+      "n_test": 144,
+      "f1_por_clase": {
+        "angry": 0.76,
+        "calm": 0.67,
+        "disgust": 0.68,
+        "fearful": 0.55,
+        "happy": 0.51,
+        "neutral": 0.45,
+        "sad": 0.47,
+        "surprised": 0.73
+      },
+      "soporte_por_clase": {
+        "angry": 20,
+        "calm": 22,
+        "disgust": 16,
+        "fearful": 22,
+        "happy": 16,
+        "neutral": 10,
+        "sad": 21,
+        "surprised": 17
+      },
+      "dataset": "RAVDESS",
+      "clases": 8
+    },
+    {
+      "id": "ravdess-resnet18-mfcc",
+      "notebook": "4.1",
+      "familia": "exploracion_ravdess",
+      "modelo": "ResNet18 (fine-tuning)",
+      "entrada": "png_mfcc",
+      "test_macro_f1": 0.56,
+      "test_acc": 0.57,
+      "n_test": 144,
+      "f1_por_clase": {
+        "angry": 0.76,
+        "calm": 0.61,
+        "disgust": 0.69,
+        "fearful": 0.68,
+        "happy": 0.59,
+        "neutral": 0.26,
+        "sad": 0.32,
+        "surprised": 0.53
+      },
+      "soporte_por_clase": {
+        "angry": 20,
+        "calm": 22,
+        "disgust": 16,
+        "fearful": 22,
+        "happy": 16,
+        "neutral": 10,
+        "sad": 21,
+        "surprised": 17
+      },
+      "dataset": "RAVDESS",
+      "clases": 8
+    },
+    {
+      "id": "ravdess-resnet18-delta",
+      "notebook": "4.1",
+      "familia": "exploracion_ravdess",
+      "modelo": "ResNet18 (fine-tuning)",
+      "entrada": "png_delta",
+      "test_macro_f1": 0.5,
+      "test_acc": 0.51,
+      "n_test": 144,
+      "f1_por_clase": {
+        "angry": 0.63,
+        "calm": 0.53,
+        "disgust": 0.72,
+        "fearful": 0.55,
+        "happy": 0.55,
+        "neutral": 0.42,
+        "sad": 0.22,
+        "surprised": 0.4
+      },
+      "soporte_por_clase": {
+        "angry": 20,
+        "calm": 22,
+        "disgust": 16,
+        "fearful": 22,
+        "happy": 16,
+        "neutral": 10,
+        "sad": 21,
+        "surprised": 17
+      },
+      "dataset": "RAVDESS",
+      "clases": 8
+    },
+    {
+      "id": "ravdess-resnet18-spec",
+      "notebook": "4.1",
+      "familia": "exploracion_ravdess",
+      "modelo": "ResNet18 (fine-tuning)",
+      "entrada": "png_spec",
+      "test_macro_f1": 0.46,
+      "test_acc": 0.49,
+      "n_test": 144,
+      "f1_por_clase": {
+        "angry": 0.65,
+        "calm": 0.5,
+        "disgust": 0.71,
+        "fearful": 0.5,
+        "happy": 0.31,
+        "neutral": 0.12,
+        "sad": 0.37,
+        "surprised": 0.51
+      },
+      "soporte_por_clase": {
+        "angry": 20,
+        "calm": 22,
+        "disgust": 16,
+        "fearful": 22,
+        "happy": 16,
+        "neutral": 10,
+        "sad": 21,
+        "surprised": 17
+      },
+      "dataset": "RAVDESS",
+      "clases": 8
+    },
+    {
+      "id": "ravdess-resnet18-delta2",
+      "notebook": "4.1",
+      "familia": "exploracion_ravdess",
+      "modelo": "ResNet18 (fine-tuning)",
+      "entrada": "png_delta2",
+      "test_macro_f1": 0.46,
+      "test_acc": 0.46,
+      "n_test": 144,
+      "f1_por_clase": {
+        "angry": 0.58,
+        "calm": 0.55,
+        "disgust": 0.7,
+        "fearful": 0.44,
+        "happy": 0.36,
+        "neutral": 0.5,
+        "sad": 0.27,
+        "surprised": 0.26
+      },
+      "soporte_por_clase": {
+        "angry": 20,
+        "calm": 22,
+        "disgust": 16,
+        "fearful": 22,
+        "happy": 16,
+        "neutral": 10,
+        "sad": 21,
+        "surprised": 17
+      },
+      "dataset": "RAVDESS",
+      "clases": 8
+    }
+  ],
+  "pendientes": [
+    {
+      "notebook": "5.1",
+      "es": "Entrenamiento multimodal con early fusion (refuerzo)",
+      "en": "Multimodal early-fusion training (reinforcement)"
+    },
+    {
+      "notebook": "6.1",
+      "es": "Evaluación del mejor modelo y patrones emocionales",
+      "en": "Best-model evaluation and emotional patterns"
+    },
+    {
+      "notebook": "7.1",
+      "es": "Mirada artística: paletas de color por emoción",
+      "en": "Artistic view: colour palettes per emotion"
+    }
+  ]
+}
