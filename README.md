@@ -2,6 +2,8 @@
 
 > **Análisis e implementación de redes neuronales entrenadas a partir de datos multimodales (*early fusion*), numéricos (tensores 3D) e imágenes 2D.**
 
+**Vista global del proyecto:** [acssalazar.github.io/the-color-of-emotions](https://acssalazar.github.io/the-color-of-emotions/): el proceso por etapas, los resultados de todos los experimentos y el color de cada emoción, en español e inglés.
+
 ---
 
 ##  Resumen (*Abstract*)
@@ -86,7 +88,33 @@ El desarrollo de este proyecto busca responder a las siguientes interrogantes:
 
 ##  Estructura del Repositorio
 
-*(Estructura de directorios pendiente de actualización a medida que avance el proyecto).*
+```
+the-color-of-emotions/
+├── Notebooks/              # Capítulos 1.1 – 7.1 en español (abren en Colab)
+├── Notebooks-EN/           # Los mismos notebooks en inglés
+├── Emotions Images/        # Espectrograma promedio de cada emoción con su colormap
+├── Resultados Train/       # Reportes y matrices de confusión del notebook 4.2
+├── Data/                   # features.csv y una muestra de tensor
+├── src/tcoe/               # Código reutilizable: rutas, datos, modelo y entrenamiento
+├── configs/                # Rutas por plataforma y matrices de experimentos (YAML)
+├── camber/                 # Guía para entrenar en Camber
+└── docs/                   # Landing del proyecto (GitHub Pages)
+    └── datos/resultados.json   # Métricas de todos los experimentos
+```
+
+---
+
+##  Entrenar fuera de Colab
+
+Los notebooks siguen siendo la explicación paso a paso. Para entrenamientos largos, el BiGRU de los notebooks 4.3 y 4.4 también corre como script en Camber, Kaggle o en local, registrando cada experimento en Weights & Biases:
+
+```bash
+pip install -r requirements.txt && pip install -e .
+python -m tcoe.rutas                                   # muestra la plataforma y dónde busca los datos
+python -m tcoe.entrenar --config configs/experimentos/bigru_mfcc.yaml
+```
+
+Las rutas de cada plataforma están en `configs/plataformas.yaml`. La guía completa para Camber está en [`camber/README.md`](camber/README.md).
 
 ---
 
