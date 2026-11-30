@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Rutas por plataforma
+# ─────────────────────────────────────────────────────────────────────────────
+#  El mismo código corre en Colab, Kaggle, Camber o en local; lo único que
+#  cambia es DÓNDE viven los datos. `src/tcoe/rutas.py` detecta la plataforma
+#  y toma las rutas de aquí.
+#
+#  Para forzar una plataforma o una carpeta concreta (sin tocar este archivo):
+#     export TCOE_PLATAFORMA=camber
+#     export TCOE_DATOS=/ruta/a/mis/datos
+#
+#  Cada conjunto de tensores es una carpeta con train_tensors.pt,
+#  val_tensors.pt y test_tensors.pt (salida de los notebooks 3.2 y 3.3).
+# ─────────────────────────────────────────────────────────────────────────────
+
+colab:
+  datos: /content/drive/MyDrive
+  salidas: /content/drive/MyDrive/tcoe_salidas
+
+kaggle:
+  # Sube las carpetas de tensores como un Dataset de Kaggle y ajústalo aquí.
+  datos: /kaggle/input/the-color-of-emotions
+  salidas: /kaggle/working/tcoe_salidas
+
+camber:
+  # En el Jupyter de Camber tu home es persistente; `outputs` se sincroniza
+  # con el Stash. Ver camber/README.md.
+  datos: ~/datos/tcoe
+  salidas: ~/outputs/tcoe
+
+local:
+  datos: ./data
+  salidas: ./salidas
+
+# Nombre de cada conjunto de tensores dentro de `datos`
+conjuntos:
+  mdc: split_pytorch_tensors        # [3, 60, 51]  Mel(dB) | Delta | Cocleagrama — notebook 3.2
+  mfcc: split_pytorch_tensors_mfcc  # [3, 13, 51]  MFCC | Delta | Delta-Delta  — notebook 3.3

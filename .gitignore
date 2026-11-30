@@ -1,1 +1,8 @@
 #
+# Entrenamiento fuera de Colab
+data/
+salidas/
+wandb/
+__pycache__/
+*.egg-info/
+*.pth
