@@ -2,7 +2,7 @@
 
 > **Análisis e implementación de redes neuronales entrenadas a partir de datos multimodales (*early fusion*), numéricos (tensores 3D) e imágenes 2D.**
 
-**Vista global del proyecto:** [acssalazar.github.io/the-color-of-emotions](https://acssalazar.github.io/the-color-of-emotions/): el proceso por etapas, los resultados de todos los experimentos y el color de cada emoción, en español e inglés.
+**Vista global del proyecto:** [acssalazar.github.io/the-color-of-emotions](https://acssalazar.github.io/the-color-of-emotions/): el proceso por etapas, los resultados de todos los experimentos y el color de cada emoción, en español e inglés. Los notebooks también están traducidos al inglés en [`Notebooks-EN/`](Notebooks-EN).
 
 ---
 
@@ -14,7 +14,7 @@ A través de los capítulos de este proyecto se exploran conceptos fundamentales
 El objetivo principal en este repositorio es crear una colección de datos limpia y técnicamente precisa, disponible en dos formatos:
 
 - [**Imágenes 2D:**](https://drive.google.com/file/d/16sWxbncvc9iazebQPa6vCrHe6KZkgUQS/view?usp=sharing) Espectrogramas de Mel y MFCC en formato PNG (resolución 224x224).
-- [**Tensores 3D:**](https://drive.google.com/drive/folders/1GIuh9wlE3dxeL5lUlKGAkK66VWKCJU9L?usp=sharing) Basados en coeficientes MFCC y sus deltas de primer y segundo orden.
+- [**Tensores 3D:**](https://drive.google.com/drive/folders/1GIuh9wlE3dxeL5lUlKGAkK66VWKCJU9L?usp=sharing) Dos conjuntos: MFCC con sus deltas de primer y segundo orden `[3, 13, 51]`, y espectrograma de Mel, delta y cocleagrama `[3, 60, 51]`.
 
 ---
 
@@ -42,8 +42,10 @@ El objetivo principal en este repositorio es crear una colección de datos limpi
 - **ColorThief:** Extracción de paletas de color.
 
 ### Machine Learning & Deep Learning
-- **Scikit-learn:** Reconocimiento de patrones y algoritmos de *clustering*.
+- **Scikit-learn / XGBoost:** Reconocimiento de patrones, algoritmos de *clustering* y modelos clásicos de clasificación.
 - **TensorFlow / PyTorch:** Construcción y entrenamiento de modelos de *Deep Learning* para clasificación.
+- **Torchaudio / nnAudio:** Extracción de características (Mel, MFCC, cocleagrama) directamente como tensores.
+- **Weights & Biases:** Registro y comparación de cada experimento de entrenamiento.
 
 ---
 
@@ -75,6 +77,26 @@ El desarrollo de este proyecto busca responder a las siguientes interrogantes:
 3. ¿Hay margen de mejora en la clasificación tras implementar un método de refuerzo mediante datos multimodales con *early fusion*?
 4. ¿Es posible generar paletas de color que representen visualmente las emociones a partir de sus características frecuenciales?
 5. ¿Pueden estas paletas de color ser utilizadas en aplicaciones prácticas como diseño UI/UX, visualización musical o arte generativo?
+
+---
+
+##  Resultados hasta ahora
+
+Macro-F1 sobre el conjunto de test (RAVDESS + CREMA-D, 7 emociones, partición independiente del hablante). El detalle completo, con los 21 experimentos, está en la [landing del proyecto](https://acssalazar.github.io/the-color-of-emotions/#resultados).
+
+| Modelo | Entrada | Macro-F1 | Notebook |
+|---|---|:---:|:---:|
+| CNN + BiGRU | Tensor MFCC \| Δ \| ΔΔ `[3, 13, 51]` | **0.58** | 4.4 |
+| ResNet18 (*fine-tuning*) | Espectrograma de Mel (PNG 224×224) | **0.58** | 4.2 |
+| CNN + BiGRU | Tensor Mel \| Δ \| cocleagrama `[3, 60, 51]` | **0.58** | 4.3 |
+| EfficientNet-B0 (*fine-tuning*) | Espectrograma de Mel (PNG 224×224) | 0.54 | 4.2 |
+| ResNet18 (*fine-tuning*) | Tensor Mel \| Δ \| cocleagrama | 0.48 | 4.5 |
+| ResNet18 (*fine-tuning*) | Tensor MFCC \| Δ \| ΔΔ (librosa) | 0.46 | 4.2 |
+| Random Forest | Tensor Mel \| Δ \| cocleagrama aplanado | 0.35 | 4.3 |
+
+- **Imagen vs tensor:** con un modelo preentrenado en ImageNet, la imagen de Mel supera al tensor por unos 12 puntos.
+- **Un modelo pequeño alcanza al grande:** la CNN + BiGRU sobre MFCC (~206 mil parámetros) iguala a ResNet18 (~11,7 millones).
+- **Emociones más difíciles:** disgusto y miedo; enojo y neutral son las más claras.
 
 ---
 
@@ -118,11 +140,18 @@ Las rutas de cada plataforma están en `configs/plataformas.yaml`. La guía comp
 
 ---
 
+##  Datos
+
+- **RAVDESS:** Livingstone, S. R. y Russo, F. A. (2018). *The Ryerson Audio-Visual Database of Emotional Speech and Song*. [Zenodo](https://zenodo.org/records/1188976).
+- **CREMA-D:** Cao, H. et al. (2014). *Crowd-sourced Emotional Multimodal Actors Dataset*. [GitHub](https://github.com/CheyneyComputerScience/CREMA-D).
+
+---
+
 ##  Cómo Contribuir
 Las pautas de contribución (envío de muestras de sonido, estándares de calidad para paletas y código) estarán disponibles próximamente.
 
 ##  Licencia
-[Por definir]
+MIT. Ver [LICENSE](LICENSE).
 
 ##  Contacto
 **Mantenimiento del proyecto:** acsalazar-19@hotmail.com  
