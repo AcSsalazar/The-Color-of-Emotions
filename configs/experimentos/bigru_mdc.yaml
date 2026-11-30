@@ -1,0 +1,41 @@
+# BiGRU sobre tensores Mel(dB) | Delta | Cocleagrama  [3, 60, 51]
+# Reproduce el notebook 4.3 (con SpecAugment online).
+
+conjunto: mdc
+
+wandb:
+  proyecto: tcoe-experiments-aug-and-drop-aap2
+  grupo: cnn-cgru-batch32-2
+
+entrenamiento:
+  epocas: 50
+  batch_size: 32
+  label_smoothing: 0.05
+  max_grad_norm: 1.0
+  paciencia_early_stop: 8
+  semilla: 42
+  augment_online: true
+  spec_augment: { freq_mask: 6, time_mask: 3 }
+  # Scheduler fijo: ReduceLROnPlateau(mode='max', factor=0.5, patience=2) sobre val macro-F1
+
+runs:
+  - nombre: run1_lr3e4_wd1e3_do05_cw
+    lr: 3.0e-4
+    weight_decay: 1.0e-3
+    classifier_dropout: 0.5
+    pesos_clase: true
+  - nombre: run2_lr5e4_wd1e3_do05_cw
+    lr: 5.0e-4
+    weight_decay: 1.0e-3
+    classifier_dropout: 0.5
+    pesos_clase: true
+  - nombre: run3_lr3e4_wd1e3_do03_cw
+    lr: 3.0e-4
+    weight_decay: 1.0e-3
+    classifier_dropout: 0.3
+    pesos_clase: true
+  - nombre: run4_lr3e4_wd1e3_do05_nocw
+    lr: 3.0e-4
+    weight_decay: 1.0e-3
+    classifier_dropout: 0.5
+    pesos_clase: false

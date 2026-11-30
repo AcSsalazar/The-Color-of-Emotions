@@ -1,0 +1,42 @@
+# BiGRU sobre tensores MFCC | Delta | Delta-Delta  [3, 13, 51]
+# Reproduce el notebook 4.4 (sin augment online: el 3.3 ya aumentó `surprised` offline).
+
+conjunto: mfcc
+
+wandb:
+  proyecto: tcoe-experiments-no-aug-mfccs
+  grupo: cnn-cgru-batch32-2.2
+
+entrenamiento:
+  epocas: 50
+  batch_size: 32
+  label_smoothing: 0.05
+  max_grad_norm: 1.0
+  paciencia_early_stop: 8
+  semilla: 42
+  augment_online: false
+  spec_augment: { freq_mask: 3, time_mask: 1 }
+
+runs:
+  - nombre: run1_lr3e4_wd1e3_do05_cw
+    lr: 3.0e-4
+    weight_decay: 1.0e-3
+    classifier_dropout: 0.5
+    pesos_clase: true
+  # En el notebook 4.4 este run se llamó "run2_lr5e4_wd1e3_do05_cw", pero lo que
+  # se entrenó fue dropout 0.6 y SIN pesos de clase. El nombre refleja lo real.
+  - nombre: run2_lr5e4_wd1e3_do06_nocw
+    lr: 5.0e-4
+    weight_decay: 1.0e-3
+    classifier_dropout: 0.6
+    pesos_clase: false
+  - nombre: run3_lr3e4_wd1e3_do03_cw
+    lr: 3.0e-4
+    weight_decay: 1.0e-3
+    classifier_dropout: 0.3
+    pesos_clase: true
+  - nombre: run4_lr3e4_wd1e3_do05_nocw
+    lr: 3.0e-4
+    weight_decay: 1.0e-3
+    classifier_dropout: 0.5
+    pesos_clase: false
