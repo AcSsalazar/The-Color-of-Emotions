@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcoe"
+version = "0.1.0"
+description = "The Color of Emotions — Speech Emotion Recognition con espectrogramas y tensores"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Andrés Camilo Salazar" }]
+requires-python = ">=3.9"
+
+[tool.setuptools.packages.find]
+where = ["src"]
