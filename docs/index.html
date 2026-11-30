@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Color of Emotions — Speech Emotion Recognition</title>
+  <meta name="description" content="Reconocimiento de emociones en la voz con espectrogramas de Mel y tensores MFCC: el proceso, los resultados y el color de cada emoción.">
+  <meta property="og:title" content="The Color of Emotions">
+  <meta property="og:description" content="El sonido de una emoción, convertido en imagen y en datos.">
+  <meta property="og:image" content="assets/emociones/enojo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Crect width=%221%22 height=%228%22 fill=%22%2321918c%22/%3E%3Crect x=%221%22 width=%221%22 height=%228%22 fill=%22%236baed6%22/%3E%3Crect x=%222%22 width=%221%22 height=%228%22 fill=%22%2378c679%22/%3E%3Crect x=%223%22 width=%221%22 height=%228%22 fill=%22%23646e8a%22/%3E%3Crect x=%224%22 width=%221%22 height=%228%22 fill=%22%23f98e09%22/%3E%3Crect x=%225%22 width=%221%22 height=%228%22 fill=%22%233690c0%22/%3E%3Crect x=%226%22 width=%221%22 height=%228%22 fill=%22%23c99c8f%22/%3E%3Crect x=%227%22 width=%221%22 height=%228%22 fill=%22%23b2182b%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido" data-i18n="saltar">Saltar al contenido</a>
+
+  <header class="barra">
+    <a class="marca" href="#">The Color of Emotions</a>
+    <nav aria-label="Secciones">
+      <a href="#emociones" data-i18n="nav.emociones">Emociones</a>
+      <a href="#proceso" data-i18n="nav.proceso">Proceso</a>
+      <a href="#resultados" data-i18n="nav.resultados">Resultados</a>
+      <a href="#siguiente" data-i18n="nav.siguiente">Siguiente fase</a>
+    </nav>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero: las ocho emociones como un espectro -->
+    <section class="hero" aria-labelledby="titulo">
+      <div class="espectro" id="espectro" aria-hidden="true"></div>
+      <div class="hero-texto">
+        <h1 id="titulo">The Color of Emotions</h1>
+        <p class="bajada" data-i18n="hero.bajada">Cada franja es el espectrograma promedio de todas las grabaciones de una emoción, pintado con el color que elegí para ella.</p>
+        <p class="lead" data-i18n="hero.lead">Un proyecto de reconocimiento de emociones en la voz (<i>Speech Emotion Recognition</i>) que compara dos formas de mirar el sonido: como imagen —espectrogramas de Mel— y como datos —tensores de MFCC y sus derivadas—. Aquí está el recorrido completo: de la onda al modelo, y del modelo al color.</p>
+        <p class="enlaces">
+          <a href="https://github.com/AcSsalazar/the-color-of-emotions" data-i18n="hero.repo">Ver el repositorio</a>
+          <a href="#resultados" data-i18n="hero.resultados">Ir a los resultados</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Emociones -->
+    <section id="emociones" class="seccion" aria-labelledby="t-emociones">
+      <div class="encabezado">
+        <h2 id="t-emociones" data-i18n="emociones.titulo">Ocho emociones, ocho paletas</h2>
+        <p data-i18n="emociones.texto">Promedié el espectrograma de cada emoción en RAVDESS y le asigné un mapa de color según cómo creo que se vería. La forma que queda es lo que esas voces tienen en común.</p>
+      </div>
+      <ul class="galeria" id="galeria"></ul>
+    </section>
+
+    <!-- Preguntas -->
+    <section class="seccion preguntas" aria-labelledby="t-preguntas">
+      <h2 id="t-preguntas" data-i18n="preguntas.titulo">Lo que quiero responder</h2>
+      <ol>
+        <li data-i18n="preguntas.1">¿Existen patrones frecuenciales consistentes para emociones específicas en diferentes voces?</li>
+        <li data-i18n="preguntas.2">¿Qué tan eficiente resulta entrenar con datos numéricos (tensores 3D) frente a imágenes (espectrogramas)?</li>
+        <li data-i18n="preguntas.3">¿Hay margen de mejora en la clasificación al reforzar el modelo con datos multimodales mediante <i>early fusion</i>?</li>
+        <li data-i18n="preguntas.4">¿Es posible generar paletas de color que representen las emociones a partir de sus características frecuenciales?</li>
+        <li data-i18n="preguntas.5">¿Pueden esas paletas usarse en diseño UI/UX, visualización musical o arte generativo?</li>
+      </ol>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" class="seccion" aria-labelledby="t-proceso">
+      <div class="encabezado">
+        <h2 id="t-proceso" data-i18n="proceso.titulo">El proceso, etapa por etapa</h2>
+        <p data-i18n="proceso.texto">Cada etapa tiene su notebook, con la explicación completa y el código. Esta es la vista de conjunto.</p>
+      </div>
+      <ol class="etapas" id="etapas"></ol>
+    </section>
+
+    <!-- Datos -->
+    <section class="seccion datos" aria-labelledby="t-datos">
+      <h2 id="t-datos" data-i18n="datos.titulo">Los datos</h2>
+      <dl class="cifras">
+        <div><dt data-i18n="datos.fuentes">Fuentes</dt><dd>RAVDESS + CREMA-D</dd></div>
+        <div><dt data-i18n="datos.clases">Clases</dt><dd data-i18n="datos.clasesv">7 emociones</dd></div>
+        <div><dt data-i18n="datos.clips">Clips (train / val / test)</dt><dd>7 435 / 824 / 895</dd></div>
+        <div><dt data-i18n="datos.split">Partición</dt><dd data-i18n="datos.splitv">Independiente del hablante</dd></div>
+      </dl>
+      <p class="nota" data-i18n="datos.nota">Las voces de test nunca aparecen en entrenamiento, así que el modelo se evalúa con personas que no ha escuchado. <i>Calm</i> solo existe en RAVDESS, por eso al combinar ambos conjuntos se trabaja con siete clases. <i>Surprised</i> tiene pocas muestras de test (24–32) y su F1 varía mucho de un modelo a otro. Los conteos de clips corresponden al conjunto de imágenes; los de tensores varían ligeramente (896 – 918 en test).</p>
+    </section>
+
+    <!-- Resultados -->
+    <section id="resultados" class="seccion" aria-labelledby="t-resultados">
+      <div class="encabezado">
+        <h2 id="t-resultados" data-i18n="resultados.titulo">Resultados</h2>
+        <p data-i18n="resultados.texto">Macro-F1 en test: el promedio del F1 de las siete clases, para que las emociones con menos muestras pesen lo mismo que las demás. Las cifras salen directamente de las salidas guardadas en los notebooks 4.2 – 4.5.</p>
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar experimentos" id="filtros"></div>
+      <div class="grafica" id="grafica" role="list"></div>
+      <p class="leyenda" id="leyenda"></p>
+
+      <h3 data-i18n="comparaciones.titulo">Tres comparaciones</h3>
+      <div class="comparaciones" id="comparaciones"></div>
+
+      <h3 data-i18n="clases.titulo">¿Qué emociones cuestan más?</h3>
+      <p class="sub" data-i18n="clases.texto">F1 por emoción en los cuatro mejores modelos. Cuanto más intenso el color, mejor reconocida está la emoción.</p>
+      <div class="tabla-desliza"><table class="mapa" id="mapa"></table></div>
+
+      <h3 data-i18n="matrices.titulo">Matrices de confusión</h3>
+      <div class="matrices">
+        <div class="selector" role="tablist" id="selector-matriz" aria-label="Modelo"></div>
+        <figure>
+          <img id="img-matriz" src="" alt="" width="760" height="630" loading="lazy">
+          <figcaption id="cap-matriz"></figcaption>
+        </figure>
+      </div>
+
+      <details class="exploracion">
+        <summary data-i18n="exploracion.titulo">Exploración inicial: solo RAVDESS, ocho clases (notebook 4.1)</summary>
+        <p data-i18n="exploracion.texto">Antes de combinar los conjuntos, probé ResNet18 con cada representación como imagen. Con 144 clips de test las cifras no son comparables con las de arriba, pero marcaron el camino: el espectrograma de Mel fue la mejor imagen.</p>
+        <div class="grafica pequena" id="grafica-ravdess" role="list"></div>
+      </details>
+    </section>
+
+    <!-- Hallazgos -->
+    <section class="seccion hallazgos" aria-labelledby="t-hallazgos">
+      <h2 id="t-hallazgos" data-i18n="hallazgos.titulo">Lo que dicen los datos, por ahora</h2>
+      <div class="lista-hallazgos" id="hallazgos"></div>
+    </section>
+
+    <!-- Siguiente fase -->
+    <section id="siguiente" class="seccion siguiente" aria-labelledby="t-siguiente">
+      <h2 id="t-siguiente" data-i18n="siguiente.titulo">Siguiente fase</h2>
+      <div class="columnas">
+        <div>
+          <h3 data-i18n="siguiente.fusion.t">Refuerzo con early fusion</h3>
+          <p data-i18n="siguiente.fusion.p">Unir en una sola entrada la imagen de Mel y el tensor MFCC para que el modelo aprenda de las dos miradas a la vez (notebook 5.1). Es la pregunta 3, y la que más quiero responder.</p>
+        </div>
+        <div>
+          <h3 data-i18n="siguiente.escala.t">Más datos, entrenamientos más largos</h3>
+          <p data-i18n="siguiente.escala.p">Colab limitaba cuánto podía entrenar. El código ya corre como script en Camber, Kaggle o local, con cada experimento registrado en Weights &amp; Biases, para probar conjuntos más grandes y más épocas.</p>
+        </div>
+        <div>
+          <h3 data-i18n="siguiente.color.t">De la emoción al color</h3>
+          <p data-i18n="siguiente.color.p">Mapear intensidades de frecuencia a espacios de color (RGB, HSV, LAB) y extraer paletas de 5 a 10 colores por emoción, con su HEX y su JSON (notebook 7.1).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><span data-i18n="pie.autor">Un proyecto de</span> Andrés Camilo Salazar, <a href="https://github.com/AcSsalazar">@AcSsalazar</a>.</p>
+    <p><span data-i18n="pie.licencia">Licencia MIT.</span> <span data-i18n="pie.datos">Datos: RAVDESS (Livingstone &amp; Russo, 2018) y CREMA-D (Cao et al., 2014).</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
